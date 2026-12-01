@@ -24,9 +24,22 @@ node server.js
 
 Open http://localhost:8080. Node 20+, no packages to install.
 
-- To let clients on other devices reach it, start it with `HOST=0.0.0.0` and give them your computer's
-  address. For clients outside your network, put it behind a tunnel or a host with HTTPS.
-- Settings: `PORT` (default 8080) and `STUDIO_DIR` (default `~/Desktop/Design-Studio`).
+- Settings: `PORT` (default 8080), `HOST` (default: all interfaces) and `STUDIO_DIR`
+  (default `~/Desktop/Design-Studio`).
+
+## Hosting (Hostinger and similar)
+
+On Hostinger's Node.js hosting, set the entry file to `server.js`, use Node 20 or newer, and leave the
+build command empty (there's nothing to install). It reads the `PORT` the host provides.
+
+**Where the files live matters.** The studio folder is on whichever computer runs `server.js`. On
+Hostinger, that's Hostinger's server, not your desktop, so:
+
+- **Gemini designer:** works on Hostinger as-is. Set `GEMINI_API_KEY` in the app's environment
+  variables and put `{ "designer": "gemini" }` in `studio.json`.
+- **Cowork designer:** Claude Desktop on your PC can't see Hostinger's disk. Run `server.js` on the same
+  PC as Claude Desktop instead, and make it reachable for clients with a tunnel (for example Cloudflare
+  Tunnel), which you can point a domain at.
 
 ## What's in the desktop folder
 

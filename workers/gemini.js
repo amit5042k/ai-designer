@@ -1,6 +1,6 @@
 // Gemini designer: answers requests addressed to "gemini" with Google's Gemini image
 // model. The server starts it automatically when GEMINI_API_KEY is set; you can also
-// run it on its own:  GEMINI_API_KEY=... node workers/gemini.js
+// run it on its own:  GEMINI_API_KEY=... node workers/gemini-run.js
 //
 // GEMINI_MODEL picks the model (default gemini-2.5-flash-image). It follows
 // workers/PROTOCOL.md, so the chat app doesn't know or care which designer answered.
@@ -8,7 +8,6 @@ import fs from 'node:fs';
 import fsp from 'node:fs/promises';
 import path from 'node:path';
 import os from 'node:os';
-import { fileURLToPath } from 'node:url';
 
 const ASPECT = { card: '3:4', square: '1:1', phone: '9:16', desktop: '16:9' };
 const STALE_MS = 15 * 60 * 1000;
@@ -124,9 +123,4 @@ export function startGeminiWorker({
   const timer = setInterval(tick, intervalMs);
   tick();
   return { stop: () => clearInterval(timer), tick };
-}
-
-if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
-  startGeminiWorker();
-  console.log('Gemini designer is watching for requests addressed to "gemini".');
 }

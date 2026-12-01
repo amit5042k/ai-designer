@@ -4,7 +4,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import http from 'node:http';
-import { createStudioServer } from '../server.js';
+import { createStudioServer } from '../lib/studio.js';
 import { startGeminiWorker, buildGeminiBody, readGeminiResponse } from '../workers/gemini.js';
 
 // 1×1 PNG
