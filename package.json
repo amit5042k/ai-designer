@@ -1,0 +1,11 @@
+{
+  "name": "ai-designer",
+  "private": true,
+  "type": "module",
+  "description": "Chat-style design studio: clients send prompts, Claude Cowork designs them in Canva, images come back into the chat.",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test tests/*.mjs"
+  },
+  "engines": { "node": ">=20" }
+}

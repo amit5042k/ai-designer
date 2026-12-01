@@ -1,0 +1,77 @@
+# AI Designer (Design Studio)
+
+A ChatGPT/Claude-style chat for your clients, where the "AI" answering them is **your own designer**:
+your Claude Desktop (Cowork + Canva) today, Gemini or anything else tomorrow. Clients register, describe a
+greeting card or wallpaper, and the finished image is delivered back into their chat. They can download it
+or ask for changes in the same chat.
+
+```
+client's browser ──► server.js ──► ~/Desktop/Design-Studio/requests/<id>.json  (status: pending)
+                                                │
+                       designer (Cowork, Gemini, …) answers it: designs, saves the image, marks it done
+                                                │
+client's chat  ◄── server.js ◄── clients/<user>/images/<id>.png  +  request marked "done"
+```
+
+The server never calls an AI itself. It only reads and writes files, so you can switch designers without
+changing the app.
+
+## Run
+
+```bash
+node server.js
+```
+
+Open http://localhost:8080. Node 20+, no packages to install.
+
+- To let clients on other devices reach it, start it with `HOST=0.0.0.0` and give them your computer's
+  address. For clients outside your network, put it behind a tunnel or a host with HTTPS.
+- Settings: `PORT` (default 8080) and `STUDIO_DIR` (default `~/Desktop/Design-Studio`).
+
+## What's in the desktop folder
+
+```
+~/Desktop/Design-Studio/
+  studio.json                 { "designer": "cowork" }   ← who answers new messages
+  PROTOCOL.md                 the rules designers follow (copied here for Cowork to read)
+  requests/<id>.json          one file per client message: the queue
+  clients/<username>/
+    <username>.txt            readable history of everything the client asked and received
+    images/<id>.png           every delivered design
+    .chats.json               the chat threads (managed by the server)
+  .users.json                 accounts (passwords are hashed)
+```
+
+## Choosing the designer
+
+Edit `studio.json`. Changes apply to the next message, no restart needed.
+
+| `"designer"` | Who designs | Setup |
+|---|---|---|
+| `"cowork"` (default) | Your Claude Desktop, using the Canva connector, on a scheduled task that runs every minute | [workers/cowork/COWORK-TASK.md](workers/cowork/COWORK-TASK.md) |
+| `"gemini"` | Google's Gemini image model, built in | Start the server with `GEMINI_API_KEY=...` (optional `GEMINI_MODEL`, default `gemini-2.5-flash-image`) |
+| anything else | Your own worker | Follow [workers/PROTOCOL.md](workers/PROTOCOL.md) and answer requests addressed to that name |
+
+Each designer only picks up requests addressed to it, so after a switch any messages still waiting stay
+with the designer they were sent to.
+
+## How a chat works
+
+- **New design:** a client picks a size (card, square, phone or desktop wallpaper, or any) and describes it.
+- **Waiting:** the chat shows "Sent to your designer…" and then "Designing now…" once a designer claims it.
+- **Delivery:** the reply text and image appear in the chat, with **Download**, **Change this design**,
+  and **Open in Canva** when the designer provides a link.
+- **Changes:** any later message in the same chat changes the latest design. "Change this design" picks
+  an earlier one. The designer receives the previous image, its Canva design ID and the recent
+  conversation, so it edits the design instead of starting over.
+- A designer can also reply with just text, for example to ask a question.
+
+## Test
+
+```bash
+npm test
+```
+
+The tests cover the request → working → done flow, an image arriving after the request is marked done,
+modifications, failures, switching designer, isolation between clients, and the Gemini worker (with a
+stand-in for Google's API).
