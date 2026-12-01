@@ -110,3 +110,27 @@ input, select, textarea { font: inherit; color: var(--text); background: var(--s
   .thread { padding: 16px; }
   .msg.user .bubble { max-width: 90%; }
 }
+
+/* admin */
+.admin-page { overflow-y: auto; }
+.admin { max-width: 960px; margin: 0 auto; padding: 16px; display: grid; gap: 16px; }
+.admin-top { display: flex; align-items: center; gap: 16px; padding: 4px 0; }
+.admin-top .brand { margin-right: auto; }
+.card-block { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 16px; display: grid; gap: 10px; }
+.card-block h2 { margin: 0; font-size: 1.05rem; }
+.card-block textarea { width: 100%; resize: vertical; font-family: ui-monospace, Menlo, Consolas, monospace; font-size: .9rem; }
+.spread { justify-content: space-between; }
+.note { background: var(--surface-2); border-left: 3px solid var(--accent); padding: 8px 12px; border-radius: 6px; font-size: .88rem; margin: 0; }
+.table-wrap { overflow-x: auto; }
+.table { width: 100%; border-collapse: collapse; font-size: .9rem; }
+.table th, .table td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--line); white-space: nowrap; }
+.table th { color: var(--muted); font-weight: 600; font-size: .8rem; }
+.table code { font-size: .95rem; user-select: all; }
+.table tr.bad td { color: var(--err); }
+.table .actions { display: flex; gap: 12px; }
+.table td:has(.actions) { width: 1%; }
+.danger { color: var(--err); }
+.settings { display: grid; gap: 12px; max-width: 420px; }
+.check { display: flex; flex-direction: row; align-items: center; gap: 8px; color: var(--text); font-size: .92rem; }
+.check input { width: 18px; height: 18px; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }

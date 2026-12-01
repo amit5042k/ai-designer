@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Studio Admin</title>
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23c2410c'/%3E%3Cpath d='M9 22l9-13 5 7-4 6z' fill='%23fff'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="admin-page">
+  <main id="login" class="auth" hidden>
+    <div class="auth-card">
+      <div class="logo" aria-hidden="true">✦</div>
+      <h1>Studio Admin</h1>
+      <p class="muted">Sign in with the admin username and password set on the server.</p>
+      <form id="login-form">
+        <label>Admin username<input name="username" autocomplete="username" required></label>
+        <label>Admin password<input name="password" type="password" autocomplete="current-password" required></label>
+        <p id="login-err" class="err" role="alert"></p>
+        <button class="btn" type="submit">Sign in</button>
+      </form>
+    </div>
+  </main>
+
+  <div id="panel" class="admin" hidden>
+    <header class="admin-top">
+      <strong class="brand">Studio Admin</strong>
+      <a href="./" class="link small">Open the studio</a>
+      <button id="logout" class="link small" type="button">Sign out</button>
+    </header>
+
+    <section class="card-block">
+      <h2>Add client accounts</h2>
+      <p class="muted small">One per line. Write just a username to get a generated password, or “username password” to choose it.</p>
+      <form id="add-form">
+        <textarea id="accounts" rows="5" placeholder="priya&#10;rahul&#10;sharma_family MyPass2026" aria-label="Accounts to create"></textarea>
+        <div class="row"><button class="btn" type="submit">Create accounts</button></div>
+      </form>
+      <div id="created" hidden>
+        <p class="note">Copy these now. Passwords are stored scrambled and can’t be shown again; you can only reset them.</p>
+        <table class="table"><thead><tr><th>Username</th><th>Password</th></tr></thead><tbody id="created-rows"></tbody></table>
+        <div class="row"><button id="copy" class="btn ghost small" type="button">Copy all</button></div>
+      </div>
+    </section>
+
+    <section class="card-block">
+      <div class="row spread"><h2>Clients</h2><span id="count" class="muted small"></span></div>
+      <div class="table-wrap">
+        <table class="table">
+          <thead><tr><th>Username</th><th>Chats</th><th>Designs</th><th>Last active</th><th>Created</th><th><span class="sr">Actions</span></th></tr></thead>
+          <tbody id="users"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="card-block">
+      <h2>Settings</h2>
+      <form id="settings" class="settings">
+        <label class="check"><input type="checkbox" name="allowSignup"> Anyone can create an account on the sign-in page</label>
+        <label>Designer for new messages
+          <select name="designer">
+            <option value="cowork">Claude Cowork (Canva)</option>
+            <option value="gemini">Gemini</option>
+            <option value="custom">Other worker…</option>
+          </select>
+        </label>
+        <label id="custom-wrap" hidden>Worker name<input name="custom" pattern="[a-z0-9_\-]{2,30}"></label>
+        <div class="row"><button class="btn" type="submit">Save settings</button><span id="saved" class="muted small" role="status"></span></div>
+      </form>
+    </section>
+  </div>
+
+  <script type="module" src="admin.js"></script>
+</body>
+</html>

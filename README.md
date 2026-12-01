@@ -27,6 +27,28 @@ Open http://localhost:8080. Node 20+, no packages to install.
 - Settings: `PORT` (default 8080), `HOST` (default: all interfaces) and `STUDIO_DIR`
   (default `~/Desktop/Design-Studio`).
 
+## Accounts and the admin page
+
+Open **`/admin`** (for example `https://your-site/admin`). It's turned on by two environment variables
+(in Hostinger: your Node.js app → Environment variables), and then a restart:
+
+| Variable | Example | |
+|---|---|---|
+| `ADMIN_USERNAME` | `studio` | optional, default `admin` |
+| `ADMIN_PASSWORD` | a long password you choose | required, at least 8 characters |
+
+On the admin page you can:
+- **Add client accounts:** one per line. A username alone gets a generated password; "username password"
+  sets it yourself. **Copy all** gives you the site link and logins to send to clients. Passwords are
+  stored scrambled, so copy them before leaving the page. Afterwards you can only reset them.
+- **Reset a password** (signs that client out) or **remove an account**. A removed client's chats and
+  images stay in the studio folder, and creating the account again restores them.
+- **Close sign-up**, so only accounts you create can sign in. The "Create an account" button disappears.
+- **Switch the designer** (Cowork, Gemini or another worker) instead of editing `studio.json`.
+
+Sign-ins last 30 days and survive restarts. After 10 wrong passwords from one address, sign-in pauses
+for 15 minutes.
+
 ## Hosting (Hostinger and similar)
 
 On Hostinger's Node.js hosting, set the entry file to `server.js`, use Node 20 or newer, and leave the
@@ -45,7 +67,7 @@ Hostinger, that's Hostinger's server, not your desktop, so:
 
 ```
 ~/Desktop/Design-Studio/
-  studio.json                 { "designer": "cowork" }   ← who answers new messages
+  studio.json                 { "designer": "cowork", "allowSignup": true }
   PROTOCOL.md                 the rules designers follow (copied here for Cowork to read)
   requests/<id>.json          one file per client message: the queue
   clients/<username>/
@@ -53,6 +75,7 @@ Hostinger, that's Hostinger's server, not your desktop, so:
     images/<id>.png           every delivered design
     .chats.json               the chat threads (managed by the server)
   .users.json                 accounts (passwords are hashed)
+  .sessions.json              who is signed in (hashed)
 ```
 
 ## Choosing the designer

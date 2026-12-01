@@ -27,6 +27,9 @@ async function boot() {
   $('#size').innerHTML = Object.entries(sizes).map(([k, v]) => `<option value="${k}">${esc(v)}</option>`).join('');
   const r = await api('api/me');
   if (r.ok) return enter(r.data);
+  const cfg = (await api('api/config')).data;
+  $('#auth-form button[value=register]').hidden = cfg.allowSignup === false;
+  $('#no-signup').hidden = cfg.allowSignup !== false;
   $('#auth').hidden = false; $('#app').hidden = true;
 }
 $('#auth-form').onsubmit = async (e) => {
